@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class Test extends LinearOpMode {
     @Override
     public void runOpMode() {
-        telemetry.addLine("Hello!");
+        telemetry.addLine("Hello from Github!");
         telemetry.update();
         waitForStart();
         while (opModeIsActive()) {
