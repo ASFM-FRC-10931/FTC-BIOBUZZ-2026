@@ -5,11 +5,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.intake;
 import org.firstinspires.ftc.teamcode.mechanisms.shooter;
-
 @TeleOp
 public class main extends OpMode{
     intake intake = new intake();
     shooter shooter = new shooter();
+    DriveTrain driverTrain = new DriveTrain();
 
     @Override
     public void init() {
@@ -25,6 +25,7 @@ public class main extends OpMode{
         {
             shooter.setShootermotorSpeed(1.0);
         }
-        
+
+        driverTrain.runOpMode();
     }
 }
