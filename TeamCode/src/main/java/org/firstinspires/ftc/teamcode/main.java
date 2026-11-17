@@ -9,12 +9,13 @@ import org.firstinspires.ftc.teamcode.mechanisms.intake;
 public class main extends OpMode {
     intake bench = new intake();
 
-    public void init(){
-        bench.init(hardwareMap);
+    @Override
+    public void init() {
+
     }
 
-    public void loop(){
-        bench.setIntakemotorSpeed(1.0);
+    @Override
+    public void loop() {
+        intake.class
     }
-
 }
