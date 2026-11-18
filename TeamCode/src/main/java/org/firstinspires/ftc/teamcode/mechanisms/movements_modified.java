@@ -41,7 +41,7 @@ public class movements_modified {
 
     public void drive(double y, double x, double giro) {
 
-        if (!(y == x && y == 0.0))
+        if (!(y == x && y == giro && y == 0))
         {
             double power;
             String mode;
