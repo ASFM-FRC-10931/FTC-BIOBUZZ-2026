@@ -81,9 +81,11 @@ public class movements_modified {
             rightBack.setPower(rightBackPower);
 
             // Telemetry
+            /*
             telemetry.addData("Mode", mode);
             telemetry.addData("Power", "%.0f%%", power * 100);
             telemetry.update();
+            */
         }
         else
         {
