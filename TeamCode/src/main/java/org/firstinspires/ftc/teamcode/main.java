@@ -23,10 +23,13 @@ public class main extends OpMode{
     @Override
     public void loop() {
 
+        //moving the chassis
         movements.drive(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
 
+        //Intake on the whole time
         intake.setIntakemotorSpeed(1.0);
 
+        //when a button pressed, turning the shooter on
         if (gamepad1.a) {
             shooter.setShootermotorSpeed(1.0);
         } else {
