@@ -33,10 +33,6 @@ public class movements_modified {
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-        //status update
-        telemetry.addLine("Driving setting ready to go");
-        telemetry.update();
     }
 
     public void drive(double y, double x, double giro) {
