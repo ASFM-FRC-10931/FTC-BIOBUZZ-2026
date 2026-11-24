@@ -34,17 +34,17 @@ public class movements_modified {
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
-    public void drive(double y, double x, double giro) {
+    public void drive(double y, double x, double giro, boolean left_bumper, boolean right_bumper) {
 
         if (!(y == x && y == giro && y == 0))
         {
             double power;
             String mode;
 
-            if (gamepad1.left_bumper) {
+            if (left_bumper) {
                 power = 0.35;
                 mode = "PRECISION";
-            } else if (gamepad1.right_bumper) {
+            } else if (right_bumper) {
                 power = 1.00;
                 mode = "TURBO";
             } else {
@@ -79,12 +79,6 @@ public class movements_modified {
             leftBack.setPower(leftBackPower);
             rightBack.setPower(rightBackPower);
 
-            // Telemetry
-            /*
-            telemetry.addData("Mode", mode);
-            telemetry.addData("Power", "%.0f%%", power * 100);
-            telemetry.update();
-            */
         }
         else
         {

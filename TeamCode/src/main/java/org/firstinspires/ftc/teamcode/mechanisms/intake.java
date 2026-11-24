@@ -10,6 +10,7 @@ public class intake {
     {
         intakemotor = hwMap.get(DcMotor.class, "intakemotor");
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intakemotor.setDirection(DcMotor.Direction.REVERSE);
     }
 
     public void setIntakemotorSpeed(double speed){

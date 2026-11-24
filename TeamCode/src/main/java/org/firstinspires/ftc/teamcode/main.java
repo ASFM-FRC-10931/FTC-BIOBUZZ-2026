@@ -27,10 +27,10 @@ public class main extends OpMode{
     public void loop() {
 
         //moving the chassis
-        movements.drive(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        movements.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, gamepad1.left_bumper, gamepad1.right_bumper);
 
         //Intake and shooter on the whole time
-        intake.setIntakemotorSpeed(1.0);
+        intake.setIntakemotorSpeed(0.5);
         shooter.setShootermotorSpeed(1.0);
 
         //when a button pressed, turning the shooter on
