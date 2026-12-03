@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class outtake {
     private DcMotor outtakemotor;
+    private DcMotor outtakemotor2;
 
     public void init(HardwareMap hwMap)
     {

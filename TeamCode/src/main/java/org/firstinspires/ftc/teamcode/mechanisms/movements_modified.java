@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -13,7 +16,7 @@ public class movements_modified {
     private DcMotor rightBack;
     private DcMotor leftBack;
 
-    public void init(HardwareMap hwMap) {
+    public void init(HardwareMap hwMap){
 
         //하드웨어 맵핑
         leftFront = hwMap.get(DcMotor.class, "leftFront");
@@ -32,10 +35,11 @@ public class movements_modified {
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
     }
 
     public void drive(double y, double x, double giro, boolean left_bumper, boolean right_bumper) {
-
+        
         if (!(y == x && y == giro && y == 0))
         {
             double power;

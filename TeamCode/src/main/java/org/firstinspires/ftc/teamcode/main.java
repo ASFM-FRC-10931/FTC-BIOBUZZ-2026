@@ -21,6 +21,8 @@ public class main extends OpMode{
         shooter.init(hardwareMap);
         movements.init(hardwareMap);
         outtake.init(hardwareMap);
+        telemetry.addLine("test0");
+        telemetry.update();
     }
 
     @Override
