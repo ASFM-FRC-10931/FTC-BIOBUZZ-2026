@@ -32,9 +32,14 @@ public class main extends OpMode{
         movements.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, gamepad1.left_bumper, gamepad1.right_bumper);
 
         //Intake and shooter on the whole time
-        intake.setIntakemotorSpeed(0.5);
-        shooter.setShootermotorSpeed(1.0);
-
+        if(gamepad1.b) {
+            intake.setIntakemotorSpeed(0.5);
+            shooter.setShootermotorSpeed(1.0);
+        }
+        else {
+            intake.setIntakemotorSpeed(0.0);
+            shooter.setShootermotorSpeed(0.0);
+        }
         //when a button pressed, turning the shooter on
         if (gamepad1.a){
             outtake.setOuttakemotorSpeed(1.0);
