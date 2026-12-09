@@ -33,7 +33,7 @@ public class main extends OpMode{
 
         //Intake and shooter on the whole time
         if(gamepad1.b) {
-            intake.setIntakemotorSpeed(0.5);
+            intake.setIntakemotorSpeed(0.7);
             shooter.setShootermotorSpeed(1.0);
         }
         else {
