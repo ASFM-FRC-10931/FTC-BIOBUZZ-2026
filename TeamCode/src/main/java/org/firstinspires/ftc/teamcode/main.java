@@ -24,13 +24,16 @@ public class main extends OpMode {
         shooter.init(hardwareMap);
         movements.init(hardwareMap);
         outtake.init(hardwareMap);
+        /*
         telemetry.addLine("test0");
         telemetry.update();
+        */
     }
 
     @Override
     public void loop() {
 
+        //testing code, to check what power will be good
         if (gamepad1.dpad_up && !was_pressed) {
             if (shooter_power < 1) {
                 shooter_power += 0.1;
@@ -62,6 +65,7 @@ public class main extends OpMode {
             outtake.setOuttakemotorSpeed(0.0);
         }
 
+        //update the current shooter power we are testing
         telemetry.addData("Shooter power", "%.1f", shooter_power);
         telemetry.update();
     }
