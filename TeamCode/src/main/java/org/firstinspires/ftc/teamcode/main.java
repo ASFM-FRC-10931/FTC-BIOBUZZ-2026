@@ -8,11 +8,14 @@ import org.firstinspires.ftc.teamcode.mechanisms.movements_modified;
 import org.firstinspires.ftc.teamcode.mechanisms.outtake;
 import org.firstinspires.ftc.teamcode.mechanisms.shooter;
 @TeleOp
-public class main extends OpMode{
+public class main extends OpMode {
     intake intake = new intake();
     shooter shooter = new shooter();
     movements_modified movements = new movements_modified();
     outtake outtake = new outtake();
+
+    double shooter_power = 0.0;
+    boolean was_pressed = false;
 
     @Override
     public void init() {
@@ -28,24 +31,39 @@ public class main extends OpMode{
     @Override
     public void loop() {
 
+        if (gamepad1.dpad_up && !was_pressed) {
+            if (shooter_power < 1) {
+                shooter_power += 0.1;
+            }
+        }
+
+        if (gamepad1.dpad_down && !was_pressed) {
+            if (shooter_power >= 0.1) {
+                shooter_power -= 0.1;
+            }
+        }
+
+        was_pressed = gamepad1.dpad_up || gamepad1.dpad_down;
         //moving the chassis
         movements.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, gamepad1.left_bumper, gamepad1.right_bumper);
 
         //Intake and shooter on the whole time
-        if(gamepad1.b) {
-            intake.setIntakemotorSpeed(0.7);
-            shooter.setShootermotorSpeed(1.0);
-        }
-        else {
-            intake.setIntakemotorSpeed(0.0);
+        if (gamepad1.b) {
+            //intake.setIntakemotorSpeed(0.7);
+            shooter.setShootermotorSpeed(shooter_power);
+        } else {
+            //intake.setIntakemotorSpeed(0.0);
             shooter.setShootermotorSpeed(0.0);
         }
         //when a button pressed, turning the shooter on
-        if (gamepad1.a){
+        if (gamepad1.a) {
             outtake.setOuttakemotorSpeed(1.0);
-        }
-        else{
+        } else {
             outtake.setOuttakemotorSpeed(0.0);
         }
+
+        telemetry.addData("Shooter power", "%.1f", shooter_power);
+        telemetry.update();
     }
+
 }
